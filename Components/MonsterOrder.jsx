@@ -1,7 +1,17 @@
+import { HowItWorks } from "./HowItWorks";
+
 export const MonsterOrder = () => {
   return (
     <div>
-      {/* Order Form */}{" "}
+      {/* Monster Order Form */}
+      <section className="text-center py-16 bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100">
+        <h2 className="text-4xl font-bold mb-4">Bring Your Ideas to Life</h2>
+        <p className="text-lg text-gray-700 mb-6">
+          Get custom AI-generated and hand-crafted designs on shirts, mugs,
+          posters & more.
+        </p>
+      </section>
+      <HowItWorks />
       <section id="form" className="bg-white py-16 px-4">
         <div className="max-w-3xl mx-auto">
           <h3 className="text-3xl font-semibold text-center mb-8">

@@ -9,10 +9,10 @@ export const Header = () => {
           </Link>
           <nav>
             <NavLink
-              to="/order"
+              to="/buy-gift"
               className="text-gray-600 hover:text-blue-600 px-4"
             >
-              Order
+              Gift
             </NavLink>
             <NavLink
               to="/monster-order"

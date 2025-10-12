@@ -1,8 +1,10 @@
-import { HowItWorks } from "./HowItWorks";
-
+import { Footer } from "../Components/Footer";
+import { Header } from "../Components/Header";
+import { HowItWorks } from "../Components/HowItWorks";
 export const MonsterOrder = () => {
   return (
     <div>
+      <Header />
       {/* Monster Order Form */}
       <section className="text-center py-16 bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100">
         <h2 className="text-4xl font-bold mb-4">Bring Your Ideas to Life</h2>
@@ -82,6 +84,7 @@ export const MonsterOrder = () => {
           </form>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

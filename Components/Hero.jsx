@@ -1,6 +1,6 @@
 import React from "react";
 import { Order } from "./Order";
-
+import { Link } from "react-router";
 export const Hero = () => {
   return (
     <div>
@@ -11,32 +11,32 @@ export const Hero = () => {
             Get custom AI-generated and hand-crafted designs on shirts, mugs,
             posters & more.
           </p>
-          <a
-            href="#form"
+          <Link
+            to="/monster-order"
             className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
           >
             Start Your Design
-          </a>
-          <a className="bg-white text-black px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
+          </Link>
+          <Link className="bg-white text-black px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
             Search ...
-          </a>
+          </Link>
         </div>
         <div className="mt-7">
-          <a className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
+          <Link className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
             Shirts
-          </a>
-          <a className="bg-blue-600 text-white px-6 m-6  py-3 rounded-lg hover:bg-blue-700">
+          </Link>
+          <Link className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
             Mugs
-          </a>
-          <a className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
+          </Link>
+          <Link className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
             Posters
-          </a>
-          <a className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
+          </Link>
+          <Link className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
             Favorites
-          </a>
-          <a className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
+          </Link>
+          <Link className="bg-blue-600 text-white px-6 m-6 py-3 rounded-lg hover:bg-blue-700">
             popular
-          </a>
+          </Link>
         </div>
       </section>
 

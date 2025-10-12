@@ -11,9 +11,6 @@ app.use(cors());
 app.use(json());
 
 createDB();
-// app.get("/api", (req, res) => {
-//   res.send("HEy");
-// });
 
 app.use("/api", allData);
 app.use("/", (req, res) => {

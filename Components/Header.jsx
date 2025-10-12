@@ -19,9 +19,9 @@ export const Header = () => {
               className="text-gray-600 hover:text-blue-600 px-4"
             >
               Monster Order
-            </NavLink>{" "}
+            </NavLink>
             <NavLink
-              to="go-monster"
+              to="/go-monster"
               className="text-gray-600 hover:text-blue-600 px-4"
             >
               Login

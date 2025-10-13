@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 export const MonsterOrderForm = () => {
-  const [name, setName] = useState("mug");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   return (
     <div>
       <section id="form" className="bg-white py-16 px-4">

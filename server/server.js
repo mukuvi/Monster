@@ -2,7 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import { createDB } from "./config/db.js";
-import { allData } from "./routes/allData.js";
+
 import { registerModel } from "./models/registerModel.js";
 dotenv.config();
 

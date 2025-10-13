@@ -3,6 +3,7 @@ import { useState } from "react";
 export const MonsterOrderForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [description, setDescription] = useState("");
   return (
     <div>
       <section id="form" className="bg-white py-16 px-4">
@@ -34,9 +35,12 @@ export const MonsterOrderForm = () => {
                 className="w-full px-4 py-2 border border-gray-300 rounded"
                 required
                 value={email}
-                onClick={(e) => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
+            <p>
+              name: {name}, email: {email}
+            </p>
             <div>
               <label
                 className="block text-sm font-medium mb-1"
@@ -68,6 +72,8 @@ export const MonsterOrderForm = () => {
                 className="w-full px-4 py-2 border border-gray-300 rounded"
                 placeholder="E.g. A cat astronaut in space with my name"
                 required
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
               ></textarea>
             </div>
             <button

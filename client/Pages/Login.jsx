@@ -1,15 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
+import { useNavigate } from "react-router";
 
 export const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
   const handleSubmit = (e) => {
     e.preventDefault();
     axios
       .post("localhost:8000/login", { email, password })
-      .then((result) => console.log(result))
+      .then((result) => {
+        console.log(result);
+        navigate("/monster-order");
+      })
       .catch((error) => console.log(error));
   };
   return (

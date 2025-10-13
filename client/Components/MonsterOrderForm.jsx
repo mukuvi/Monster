@@ -3,7 +3,9 @@ import { useState } from "react";
 export const MonsterOrderForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
+
   return (
     <div>
       <section id="form" className="bg-white py-16 px-4">
@@ -39,7 +41,7 @@ export const MonsterOrderForm = () => {
               />
             </div>
             <p>
-              name: {name}, email: {email}
+              name: {name}, email: {email}, description: {description}
             </p>
             <div>
               <label
@@ -51,6 +53,8 @@ export const MonsterOrderForm = () => {
               <select
                 id="category"
                 className="w-full px-4 py-2 border border-gray-300 rounded"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
               >
                 <option>T-Shirt</option>
                 <option>Mug</option>

@@ -40,10 +40,7 @@ export const MonsterOrderForm = () => {
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
-            <p>
-              name: {name}, email: {email}, description: {description},
-              category: {category}
-            </p>
+
             <div>
               <label
                 className="block text-sm font-medium mb-1"

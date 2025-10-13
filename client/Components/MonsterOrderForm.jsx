@@ -7,6 +7,7 @@ export const MonsterOrderForm = () => {
   const [description, setDescription] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
+    const OrderForm = { name, email, category, description };
   };
   return (
     <div>

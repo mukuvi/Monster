@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 
 export const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
+    const loginData = [email, password];
+    console.log(loginData);
   };
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
@@ -35,7 +37,7 @@ export const Login = () => {
               placeholder="••••••••"
               className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={password}
-              onChange={(e) => e.target.value}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
 

@@ -10,7 +10,7 @@ export const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const result = await axios.post("http://localhost:8000/register", {
+      const result = await axios.post("http://localhost:8000/auth/register", {
         name,
         email,
         password,

@@ -12,7 +12,7 @@ export const Login = () => {
     e.preventDefault();
 
     try {
-      const result = await axios.post("http://localhost:8000/login", {
+      const result = await axios.post("http://localhost:8000/auth/login", {
         email,
         password,
       });

@@ -1,13 +1,26 @@
 import { useState } from "react";
-
+import axios from "axios";
 export const MonsterOrderForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState("T-shirt");
   const [description, setDescription] = useState("");
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const OrderForm = { name, email, category, description };
+
+    try {
+      const result = await axios.post(
+        "http://localhost:8000/monster/monsterform",
+        {
+          name,
+          email,
+          category,
+          description,
+        }
+      );
+    } catch (error) {
+      console.error(error);
+    }
   };
   return (
     <div>

@@ -43,7 +43,6 @@ app.post("/register", async (req, res) => {
   }
 });
 
-app.use("/api", allData);
 app.use("/", (req, res) => {
   res.status(404).json({ message: "data not found" });
 });

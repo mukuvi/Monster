@@ -9,7 +9,7 @@ export const Register = () => {
     e.preventDefault();
     // const registrationData = [name, email, password];
     axios
-      .post("", { name, email, password })
+      .post("http://localhost:8000/register", { name, email, password })
       .then((result) => console.log(result))
       .catch((err) => console.log(err));
   };

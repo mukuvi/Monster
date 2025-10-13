@@ -10,12 +10,3 @@ import mongoose, { mongo } from "mongoose";
 // });
 
 // export const Product = mongoose.model("Product", productSchema);
-
-import mongoose from "mongoose";
-
-const productSchema = mongoose.Schema({
-  Name: { String },
-  price: { Number },
-});
-
-export const productModel = mongoose.model("Product", productSchema);

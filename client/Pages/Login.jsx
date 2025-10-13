@@ -1,4 +1,4 @@
-import React from "react";
+import { Link, NavLink } from "react-router";
 
 export const Login = () => {
   return (
@@ -40,10 +40,10 @@ export const Login = () => {
 
         {/* Optional footer */}
         <p className="text-center text-sm text-gray-500 mt-6">
-          Don’t have an account?{" "}
-          <a href="/register" className="text-blue-600 hover:underline">
+          Don’t have an account?
+          <Link to="/register" className="text-blue-600 hover:underline">
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </div>

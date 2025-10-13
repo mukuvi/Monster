@@ -5,7 +5,9 @@ export const MonsterOrderForm = () => {
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState("T-shirt");
   const [description, setDescription] = useState("");
-
+  const handleSubmit = (e) => {
+    e.preventDefault();
+  };
   return (
     <div>
       <section id="form" className="bg-white py-16 px-4">
@@ -13,7 +15,10 @@ export const MonsterOrderForm = () => {
           <h3 className="text-3xl font-semibold text-center mb-8">
             Request Your Custom Design
           </h3>
-          <form className="space-y-6 bg-gray-50 p-8 rounded-lg shadow-md">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-6 bg-gray-50 p-8 rounded-lg shadow-md"
+          >
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="name">
                 Your Name

@@ -4,22 +4,9 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 export const Login = () => {
-  const [email, setEmail] = useState();
-  const [password, setPassword] = useState();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const navigate = useNavigate();
-
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   axios
-  //     .post("http://localhost:8000/login", { email, password })
-  //     .then((result) => {
-  //       console.log(result);
-  //       if (result.data === "Success") {
-  //         navigate("/monster-order");
-  //       }
-  //     })
-  //     .catch((error) => console.log(error));
-  // };
 
   const handleSubmit = async (e) => {
     e.preventDefault();

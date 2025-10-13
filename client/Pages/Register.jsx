@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router";
-
+import axios from "axios";
 export const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
-    const registrationData = [name, email, password];
-    console.log(registrationData);
+    // const registrationData = [name, email, password];
+    axios
+      .post("", { name, email, password })
+      .then((result) => console.log(result))
+      .catch((err) => console.log(err));
   };
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">

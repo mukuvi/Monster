@@ -33,6 +33,8 @@ export const MonsterOrderForm = () => {
                 type="email"
                 className="w-full px-4 py-2 border border-gray-300 rounded"
                 required
+                value={email}
+                onClick={(e) => setEmail(e.target.value)}
               />
             </div>
             <div>

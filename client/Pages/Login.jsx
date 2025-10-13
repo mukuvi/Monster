@@ -1,21 +1,43 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 export const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState();
+  const [password, setPassword] = useState();
   const navigate = useNavigate();
-  const handleSubmit = (e) => {
+
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   axios
+  //     .post("http://localhost:8000/login", { email, password })
+  //     .then((result) => {
+  //       console.log(result);
+  //       if (result.data === "Success") {
+  //         navigate("/monster-order");
+  //       }
+  //     })
+  //     .catch((error) => console.log(error));
+  // };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    axios
-      .post("localhost:8000/login", { email, password })
-      .then((result) => {
-        console.log(result);
+
+    try {
+      const result = await axios.post("http://localhost:8000/login", {
+        email,
+        password,
+      });
+
+      if (result.data === "Success") {
         navigate("/monster-order");
-      })
-      .catch((error) => console.log(error));
+      } else {
+        console.log("Login failed:", result.data);
+      }
+    } catch (error) {
+      console.error("Error during login:", error);
+    }
   };
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">

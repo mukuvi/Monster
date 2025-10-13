@@ -3,7 +3,7 @@ import { useState } from "react";
 export const MonsterOrderForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState("T-shirt");
   const [description, setDescription] = useState("");
 
   return (
@@ -41,7 +41,8 @@ export const MonsterOrderForm = () => {
               />
             </div>
             <p>
-              name: {name}, email: {email}, description: {description}
+              name: {name}, email: {email}, description: {description},
+              category: {category}
             </p>
             <div>
               <label

@@ -7,17 +7,20 @@ export const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // const registrationData = [name, email, password];
-    axios
-      .post("http://localhost:8000/register", { name, email, password })
-      .then((result) => {
-        console.log(result);
-        navigate("/monster-order");
-      })
-      .catch((err) => console.log(err));
+    try {
+      const result = await axios.post("http://localhost:8000/register", {
+        name,
+        email,
+        password,
+      });
+      navigate("/monster-order");
+    } catch (err) {
+      console.error(err);
+    }
   };
+
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
       <div className="max-w-md w-full bg-white p-8 rounded-lg shadow-md">

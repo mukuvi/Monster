@@ -6,12 +6,10 @@ import { useNavigate } from "react-router-dom";
 export const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
 
     try {
       const result = await axios.post("http://localhost:8000/auth/login", {
@@ -25,7 +23,9 @@ export const Login = () => {
         console.log("Login failed:", result.data);
       }
     } catch (error) {
-      console.error("Error during login:", error);
+      const message =
+        error.response?.data?.error || "Login failed. Something went wrong.";
+      alert(message);
     }
   };
   return (

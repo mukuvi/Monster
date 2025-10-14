@@ -6,17 +6,25 @@ export const loginController = async (req, res) => {
   const { email, password } = req.body;
 
   try {
+    if (!validator.isEmail(email)) {
+      return res.status(400).json({ error: "Invalid email format." });
+    }
+
     const user = await registerModel.findOne({ email });
 
-    if (user) {
-      if (user.password === password) {
-        res.json("Success");
-      } else {
-        res.json("Incorrect Password");
-      }
-    } else {
-      res.json("No record existing");
+    if (!user) {
+      return res
+        .status(404)
+        .json({ error: "No account found with this email." });
     }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(401).json({ error: "Incorrect password." });
+    }
+
+    res.json("Success");
   } catch (error) {
     console.error("Login error:", error);
     res.status(500).json("Internal Server Error");

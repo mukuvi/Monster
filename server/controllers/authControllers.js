@@ -38,7 +38,10 @@ export const registerController = async (req, res) => {
   password = password?.trim();
   if (
     !/^[\w-]{1,20}$/.test(username) ||
-    !validator.isEmail(email) ||
+    !validator.isEmail(email, {
+      allow_utf8_local_part: false,
+      require_tld: true,
+    }) ||
     password.length < 6
   )
     return res.status(400).json({ error: "Invalid input." });
@@ -46,6 +49,9 @@ export const registerController = async (req, res) => {
     return res
       .status(400)
       .json({ error: "Username must be between 4 to 10 characters" });
+  }
+  if (!email.toLowerCase().endsWith("@gmail.com")) {
+    return res.status(400).json({ error: "Only Gmail addresses are allowed." });
   }
   try {
     const existingUser = await registerModel.findOne({ email });

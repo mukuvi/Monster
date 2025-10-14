@@ -7,6 +7,7 @@ export const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+
   const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,6 +18,7 @@ export const Register = () => {
         email,
         password,
       });
+      localStorage.setItem("user", JSON.stringify(result.data));
       navigate("/monster-order");
     } catch (err) {
       console.error(err);

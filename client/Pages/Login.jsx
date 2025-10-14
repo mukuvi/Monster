@@ -17,10 +17,12 @@ export const Login = () => {
         password,
       });
 
-      if (result.data === "Success") {
+      if (result.data && result.data.username) {
+        localStorage.setItem("user", JSON.stringify(result.data));
         navigate("/monster-order");
       } else {
         console.log("Login failed:", result.data);
+        alert("Login failed. Invalid credentials.");
       }
     } catch (error) {
       const message =

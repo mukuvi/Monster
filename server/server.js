@@ -14,6 +14,7 @@ app.use(express.json());
 
 createDB();
 app.use("/auth", authRoutes);
+
 app.use("/monster", monsterOrderController);
 app.use((req, res) => {
   res.status(404).json({ message: "Data not found" });

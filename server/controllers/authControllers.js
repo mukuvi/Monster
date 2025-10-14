@@ -24,7 +24,8 @@ export const loginController = async (req, res) => {
       return res.status(401).json({ error: "Incorrect password." });
     }
 
-    res.json("Success");
+    const { _id, username, email: userEmail } = user;
+    res.json({ _id, username, email: userEmail });
   } catch (error) {
     console.error("Login error:", error);
     res.status(500).json("Internal Server Error");
@@ -50,8 +51,13 @@ export const registerController = async (req, res) => {
       .status(400)
       .json({ error: "Username must be between 4 to 10 characters" });
   }
-  if (!email.toLowerCase().endsWith("@gmail.com")) {
-    return res.status(400).json({ error: "Only Gmail addresses are allowed." });
+  const lowerEmail = email.toLowerCase();
+  if (
+    !(lowerEmail.endsWith("@gmail.com") || lowerEmail.endsWith("@yahoo.com"))
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Only Gmail and Yahoo email addresses are allowed." });
   }
   try {
     const existingUser = await registerModel.findOne({ email });

@@ -2,9 +2,15 @@ import mongoose from "mongoose";
 
 const registerSchema = new mongoose.Schema(
   {
-    name: String,
-    email: String,
-    password: String,
+    username: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 4,
+      maxlength: 10,
+    },
+    email: { type: String, required: true, unique: true, trim: true },
+    password: { type: String, required: true },
   },
   { timestamps: true }
 );

@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 export const AdminDashboard = () => {
   const [pending, setPending] = useState(true);
   const [todos, setTodos] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchTodo = async () => {
       try {
         const response = await fetch(
-          "https://jsonplaceholder.typicode.com/todos/1"
+          "https://jsonplaceholder.typicode.com/todos/.1"
         );
         if (!response.ok) {
           throw new Error("Could not fetch the data");
@@ -18,7 +19,8 @@ export const AdminDashboard = () => {
           setPending(false);
         }
       } catch (error) {
-        console.error(error.message);
+        setError(error.message);
+        setPending(false);
       }
     };
     fetchTodo();
@@ -29,6 +31,7 @@ export const AdminDashboard = () => {
       <h1>ADMIN DASHBOARD</h1>
 
       {pending && <div>Loading ... </div>}
+      {error && <div>{error}</div>}
       {todos && (
         <div>
           <p>ID: {todos.id}</p>

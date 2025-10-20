@@ -1,5 +1,5 @@
 import { Test } from "./Test";
-import { useEffect, useState } from "react";
+
 import { useFetch } from "./useEffect";
 export const AdminDashboard = () => {
   const { pending, data, error } = useFetch(

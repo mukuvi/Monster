@@ -11,14 +11,14 @@ export const AdminDashboard = () => {
           "https://jsonplaceholder.typicode.com/todos/1"
         );
         if (!response.ok) {
-          throw new Error("Network response was not ok");
+          throw new Error("Could not fetch the data");
         } else {
           let data = await response.json();
           setTodos(data);
           setPending(false);
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error(error.message);
       }
     };
     fetchTodo();

@@ -19,7 +19,7 @@ export const AdminDashboard = () => {
         </div>
       )}
 
-      {/* <Test /> */}
+      <Test />
     </div>
   );
 };

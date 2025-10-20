@@ -2,18 +2,20 @@ import { Test } from "./Test";
 import { useEffect, useState } from "react";
 import { useFetch } from "./useEffect";
 export const AdminDashboard = () => {
-  const { pending, data, error } = useFetch;
+  const { pending, data, error } = useFetch(
+    "https://jsonplaceholder.typicode.com/todos/1"
+  );
   return (
     <div>
       <h1>ADMIN DASHBOARD</h1>
 
       {pending && <div>Loading ... </div>}
       {error && <div>{error}</div>}
-      {todos && (
+      {data && (
         <div>
-          <p>ID: {todos.id}</p>
-          <p>Title: {todos.title}</p>
-          <p>Completed: {todos.completed ? "Yes" : "No"}</p>
+          <p>ID: {data.id}</p>
+          <p>Title: {data.title}</p>
+          <p>Completed: {data.completed ? "Yes" : "No"}</p>
         </div>
       )}
 

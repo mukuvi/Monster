@@ -22,7 +22,7 @@ export const AdminDashboard = () => {
       <h1>ADMIN DASHBOARD</h1>
 
       {pending && <div>Loading ... </div>}
-      {!pending && todos && (
+      {todos && (
         <div>
           <p>ID: {todos.id}</p>
           <p>Title: {todos.title}</p>

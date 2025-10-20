@@ -21,7 +21,7 @@ export const useFetch = (url) => {
       }
     };
     fetchData();
-  }, []);
+  }, [url]);
 
   return { pending, data, error };
 };

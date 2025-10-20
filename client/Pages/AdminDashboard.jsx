@@ -4,8 +4,8 @@ export const AdminDashboard = () => {
   const [pending, setPending] = useState(true);
   const [todos, setTodos] = useState(null);
 
-  useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/todos/1")
+  useEffect(async () => {
+    await fetch("https://jsonplaceholder.typicode.com/todos/1")
       .then((response) => response.json())
       .then((data) => {
         setTodos(data);

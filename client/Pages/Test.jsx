@@ -1,18 +1,34 @@
+import { useState } from "react";
 import { Blog } from "./Blog";
 
 export const Test = () => {
-  const lists = [1, 2, 3, 4, 5, 6];
+  const [posts, setPosts] = useState([
+    {
+      id: 1,
+      name: "james mukuvi",
+      email: "james@gmail.com",
+    },
+    {
+      id: 2,
+      name: "julia samora",
+      email: "julia@gmail.com",
+    },
+  ]);
+  const handleClick = () => {
+    setPosts(
+      posts.map((post) =>
+        post.id === 1 ? { ...posts, name: "john sail" } : post
+      )
+    );
+  };
 
-  const listsMapped = lists.map((list) => {
-    return list * list + " ,";
-  });
-  const listFiltered = lists.filter((list) => {
-    return list > 2;
-  });
   return (
     <div>
-      {/* {listsMapped},{listFiltered} */}
-      {listFiltered}
+      {posts.map((post) => {
+        <li key={Math.random()}>{post.name}</li>;
+      })}
+
+      <button onClick={handleClick}>Change</button>
     </div>
   );
 };

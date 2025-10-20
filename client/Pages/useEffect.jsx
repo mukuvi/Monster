@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-export const useEffect = () => {
+export const useFetch = (url) => {
   const [pending, setPending] = useState(true);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
 
-  useEffect((url) => {
+  useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await fetch(url);

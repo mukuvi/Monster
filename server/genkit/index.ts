@@ -1,69 +1,90 @@
+// genkit/monsterStudio.ts
 import "dotenv/config";
 import { googleAI } from "@genkit-ai/google-genai";
 import { genkit, z } from "genkit";
 
-// Initialize Genkit with the Google AI plugin
+// ✅ Ensure API key is set
+if (!process.env.GEMINI_API_KEY) {
+  throw new Error("❌ Missing GEMINI_API_KEY in .env file");
+}
+
+// ✅ Initialize Genkit with Gemini
 const ai = genkit({
-  plugins: [googleAI()],
+  plugins: [
+    googleAI({
+      apiKey: process.env.GEMINI_API_KEY,
+    }),
+  ],
   model: googleAI.model("gemini-2.5-flash", {
     temperature: 0.8,
   }),
 });
 
-// Define input schema
-const RecipeInputSchema = z.object({
-  ingredient: z.string().describe("Main ingredient or cuisine type"),
-  dietaryRestrictions: z
+// ✅ Input: What the user wants to design
+const DesignInputSchema = z.object({
+  concept: z
+    .string()
+    .describe(
+      "Describe what you want to design (e.g. 'retro dragon art', 'minimalist sunset hoodie')"
+    ),
+  productType: z
+    .enum(["tshirt", "hoodie", "sticker", "cup"])
+    .describe("Type of product for the design"),
+  style: z
     .string()
     .optional()
-    .describe("Any dietary restrictions"),
+    .describe("Design style, e.g. vintage, minimalist, anime, graffiti"),
 });
 
-// Define output schema
-const RecipeSchema = z.object({
+// ✅ Output: Design metadata + generated image
+const DesignOutputSchema = z.object({
   title: z.string(),
   description: z.string(),
-  prepTime: z.string(),
-  cookTime: z.string(),
-  servings: z.number(),
-  ingredients: z.array(z.string()),
-  instructions: z.array(z.string()),
-  tips: z.array(z.string()).optional(),
+  productType: z.string(),
+  style: z.string().optional(),
+  imageUrl: z.string().describe("URL of the generated design image"),
+  printReady: z.boolean().default(true),
 });
 
-// Define a recipe generator flow
-export const recipeGeneratorFlow = ai.defineFlow(
+// ✅ Flow: Monster Studio Design Generator
+export const monsterDesignFlow = ai.defineFlow(
   {
-    name: "recipeGeneratorFlow",
-    inputSchema: RecipeInputSchema,
-    outputSchema: RecipeSchema,
+    name: "Monster Studio Design Flow",
+    inputSchema: DesignInputSchema,
+    outputSchema: DesignOutputSchema,
   },
   async (input) => {
-    // Create a prompt based on the input
-    const prompt = `Create a recipe with the following requirements:
-      Main ingredient: ${input.ingredient}
-      Dietary restrictions: ${input.dietaryRestrictions || "none"}`;
+    // Prompt for Gemini
+    const prompt = `
+    Create a printable design idea for Monster Studio:
+    - Concept: ${input.concept}
+    - Product type: ${input.productType}
+    - Style: ${input.style || "any"}
+    
+    Return a creative title, a short description, and generate an image URL that represents the design.
+    `;
 
-    // Generate structured recipe data using the same schema
+    // ✨ Generate structured output
     const { output } = await ai.generate({
       prompt,
-      output: { schema: RecipeSchema },
+      output: { schema: DesignOutputSchema },
     });
 
-    if (!output) throw new Error("Failed to generate recipe");
-
+    if (!output) throw new Error("❌ Failed to generate design");
     return output;
   }
 );
 
-// Run the flow
+// ✅ Example local run
 async function main() {
-  const recipe = await recipeGeneratorFlow({
-    ingredient: "avocado",
-    dietaryRestrictions: "vegetarian",
+  const design = await monsterDesignFlow({
+    concept: "neon cyberpunk skull with headphones",
+    productType: "tshirt",
+    style: "futuristic neon",
   });
 
-  console.log(recipe);
+  console.log("🎨 Your Monster Studio Design:");
+  console.log(design);
 }
 
 main().catch(console.error);
